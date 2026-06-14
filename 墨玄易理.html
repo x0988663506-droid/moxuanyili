@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>墨玄易理 ｜ 易經卜卦深度諮詢</title>
+    <style>
+        body {
+            background-color: #121212; 
+            color: #F4F4F2; 
+            font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(18, 18, 18, 0.95);
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+            padding: 12px 30px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-sizing: border-box;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-img {
+            height: 42px; 
+            width: 42px;
+            object-fit: cover;
+            border-radius: 50%; 
+            border: 1px solid rgba(197, 168, 128, 0.4);
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #C5A880; 
+            letter-spacing: 4px;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px 40px 20px;
+            position: relative;
+        }
+        .hero-main-logo {
+            width: 180px; 
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px; 
+            border: 2px solid rgba(197, 168, 128, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(197, 168, 128, 0.1);
+            margin-bottom: 30px; 
+        }
+        .hero h1 {
+            font-size: 42px;
+            color: #F4F4F2;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+        .hero p {
+            font-size: 16px;
+            color: rgba(244, 244, 242, 0.6);
+            max-width: 600px;
+            line-height: 1.8;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: transparent;
+            border: 1px solid #C5A880;
+            color: #C5A880;
+            padding: 12px 35px;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #C5A880;
+            color: #121212;
+        }
+
+        section {
+            padding: 90px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.1);
+        }
+        .section-title {
+            font-size: 26px;
+            color: #C5A880;
+            text-align: center;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+        }
+
+        .poem-box {
+            text-align: center;
+            margin: 30px auto 50px auto;
+            font-size: 20px;
+            letter-spacing: 6px;
+            line-height: 2.2;
+            color: #C5A880;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        @media (min-width: 768px) {
+            .grid { grid-template-columns: 1fr 1fr; }
+        }
+        .card {
+            background-color: #161616;
+            border: 1px solid rgba(197, 168, 128, 0.15);
+            padding: 30px;
+        }
+        .card h4 {
+            font-size: 18px;
+            color: #F4F4F2;
+            margin-top: 0;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .price {
+            font-size: 24px;
+            color: #C5A880;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .rules-box {
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            background-color: rgba(220, 38, 38, 0.02);
+            padding: 30px;
+            line-height: 1.8;
+        }
+        .rules-box strong {
+            color: #fca5a5;
+            display: block;
+            margin-top: 15px;
+        }
+        .rules-box strong:first-child { margin-top: 0; }
+
+        .booking-box {
+            background-color: #161616;
+            border: 1px solid rgba(197, 168, 128, 0.1);
+            padding: 35px;
+            text-align: left;
+        }
+        .booking-box li {
+            margin-bottom: 12px;
+            color: rgba(244, 244, 242, 0.8);
+            font-size: 14px;
+        }
+        .flex-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        @media (min-width: 576px) {
+            .flex-btn { flex-direction: row; justify-content: center; }
+        }
+        .btn-gold {
+            background-color: #C5A880;
+            color: #121212;
+            font-weight: bold;
+        }
+        .btn-gold:hover {
+            background-color: #b0946f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 12px;
+            color: rgba(244, 244, 242, 0.3);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="942.jpg" alt="墨玄易理" class="logo-img">
+            <div class="logo-text">墨玄易理</div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <img src="942.jpg" alt="墨玄易理 超大Logo" class="hero-main-logo">
+        <h1>執經問路，撥雲見日。</h1>
+        <p>以易經六十四卦之變易規律，為您的事業、感情與人生重大抉擇，進行深度的通盤梳理與指引。</p>
+        <a href="#booking" class="btn">預約深度諮詢</a>
+    </div>
+
+    <section>
+        <div class="section-title">服務理念</div>
+        <div class="poem-box">
+            墨研靜慮照迷津  <br>
+            玄機藏心莫外尋  <br>
+            易斷乾坤通卦理  <br>
+            理疏因果復本真
+        </div>
+        <p style="text-align: center; line-height: 2; color: rgba(244,244,242,0.8); font-size: 15px;">
+            世事如棋，局中人迷。易經卜卦並非宿命論的預知，而是透過當下天地能量與潛意識的共鳴，映照出事物發展的真實軌跡。<br><br>
+            蕭老師秉持「解惑、客觀、深度」之初衷，不給流於表面之吉凶，而重於闡述卦辭爻辭背後之智慧，助您在迷茫中重掌人生主導權。
+        </p>
+    </section>
+
+    <section id="pricing">
+        <div class="section-title">諮詢時段與收費</div>
+        <div class="grid">
+            <div class="card">
+                <h4>台灣地區 ｜ 深度諮詢方案</h4>
+                <p style="font-size:13px; color:rgba(244,244,242,0.5);">適合親臨面談或線上深入剖析者</p>
+                <p style="font-size:14px; color:rgba(244,244,242,0.7); line-height: 1.6;">
+                    • 採時間時段制（面談建議一小時）<br>
+                    • 時段內針對核心主題不限卦數<br>
+                    • 結合現況與未來趨勢做策略剖析
+                </p>
+                <div class="price">NT$ 800 <span style="font-size:12px; color:rgba(244,244,242,0.5); font-weight:normal;">/ 起（依時段計）</span></div>
+            </div>
+
+            <div class="card">
+                <h4>海外與大陸地區 ｜ 遠距通道</h4>
+                <p style="font-size:13px; color:rgba(244,244,242,0.5);">適用全球華人及中國大陸線上視訊</p>
+                <p style="font-size:14px; color:rgba(244,244,242,0.7); line-height: 1.6;">
+                    • 支援 跨國線上轉帳 / 刷卡<br>
+                    • 特設【支付寶 (Alipay)】 ￥150 專道<br>
+                    • 掃碼支付即可快速確認預約時段
+                </p>
+                <div class="price">¥ 150.00 <span style="font-size:12px; color:rgba(244,244,242,0.5); font-weight:normal;">/起（依時段計）</span></div>
+            </div>
+        </div>
+
+        <div class="card" style="grid-template-columns: 1fr; background-color: #1a1a1a;">
+            <p style="color:#C5A880; font-weight:bold; margin-top:0;">⌛ 預約服務時間 【 僅限國定假日服務 】</p>
+            <p style="font-size:14px; color:rgba(244,244,242,0.8); margin-bottom: 25px;">
+                上午時段：08:00 - 12:00 ｜ 下午時段：14:00 - 17:00 ｜ 晚上時段：19:00 - 21:00
+            </p>
+            <p style="color:#C5A880; font-weight:bold;">📍 諮詢進行方式</p>
+            <p style="font-size:14px; color:rgba(244,244,242,0.8); line-height: 1.6;">
+                <strong>【 現場面談 ｜ 預約地點 】</strong><br>
+                為確保諮詢的絕對隱私與環境品質，實體面談場地將於雙方確認預約時段後，私下協調並通知詳細報到地址。<br><br>
+                <strong>【 遠距視訊 ｜ 全球適用 】</strong><br>
+                使用 LINE或微信 語音/視訊對談。
+            </p>
+        </div>
+    </section>
+
+    <section id="booking" style="text-align:center;">
+        <div class="section-title">預約深度諮詢</div>
+        <p style="font-size:13px; color:rgba(244,244,242,0.5); margin-bottom:30px;">本服務採完全預約制，並需提前完成基本確認</p>
+        
+        <div class="booking-box">
+            <h4 style="color:#C5A880; margin-bottom:15px;">■ 預約與付款流程</h4>
+            <ol style="padding-left:20px; line-height:2;">
+                <li>點擊下方按鈕加入蕭老師 LINE 官方帳號（或搜尋 ID：@037hybgm，電子郵件x0988663506@gmail.com，微信ID；BMER20260614），告知您期望的時段。</li>
+                <li>雙方確認時段後，將初步協調面談地點或確認遠距視訊。</li>
+                <li>請於 24 小時內完成費用預付。</li>
+                <li>確認款項後正式鎖定時段，並私下發送實體空間之詳細報到地址。</li>
+            </ol>
+            
+            <div class="flex-btn">
+                <a href="https://line.me/R/ti/p/@037hybgm" target="_blank" class="btn btn-gold" style="text-align:center;">LINE 預約 (台灣)</a>
+                
+            </div>
+            
+            <p style="text-align:center; font-size:12px; color:rgba(244,244,242,0.4); margin-top:20px;">
+                💡 提示：若點擊按鈕未能自動跳轉，請手動複製 LINE ID：<span style="color:#C5A880; font-weight:bold;">@037hybgm</span> 於 LINE 中搜尋加入即可。
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 墨玄易理 蕭老師. All Rights Reserved. <br>易卦不欺，唯誠不占。
+    </footer>
+
+</body>
